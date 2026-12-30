@@ -1,0 +1,81 @@
+
+"""
+Concept: Hash Table Applications
+
+Demonstrates three practical applications:
+1. Caching using a dictionary.
+2. Frequency counting using a dictionary.
+3. Deduplication using a set.
+"""
+
+
+# Application 1: Caching
+class Cache:
+    def __init__(self):
+        self.data = {}
+
+    def get(self, key):
+        if key in self.data:
+            print(f"Cache HIT: {key}")
+            return self.data[key]
+
+        print(f"Cache MISS: {key}")
+        result = self.expensive_calculation(key)
+        self.data[key] = result
+        return result
+
+    def expensive_calculation(self, number):
+        print(f"Calculating square of {number}...")
+        return number ** 2
+
+
+# Application 2: Frequency Counting
+def count_frequency(numbers):
+    frequency = {}
+
+    for number in numbers:
+        frequency[number] = frequency.get(number, 0) + 1
+
+    return frequency
+
+
+# Application 3: Deduplication
+def remove_duplicates(numbers):
+    seen = set()
+    unique_numbers = []
+
+    for number in numbers:
+        if number not in seen:
+            seen.add(number)
+            unique_numbers.append(number)
+
+    return unique_numbers
+
+
+def main():
+    print("========== 1. CACHING ==========")
+
+    cache = Cache()
+
+    print("Result:", cache.get(5))
+    print("Result:", cache.get(8))
+    print("Result:", cache.get(5))
+
+    print("\n========== 2. FREQUENCY COUNTING ==========")
+
+    numbers = [10, 20, 10, 30, 20, 10, 40]
+
+    print("Input:", numbers)
+    print("Frequency:", count_frequency(numbers))
+
+    print("\n========== 3. DEDUPLICATION ==========")
+
+    duplicate_numbers = [10, 20, 10, 30, 20, 40, 30]
+
+    print("Original:", duplicate_numbers)
+    print("After removing duplicates:",
+          remove_duplicates(duplicate_numbers))
+
+
+if __name__ == "__main__":
+    main()
