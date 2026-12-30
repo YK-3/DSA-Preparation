@@ -1,12 +1,18 @@
-# Arrays
+# Array Problems
 
-Learn array concepts and solve DSA problems using Python.
+Practice array problems using Python.
 
-## Topics
-- Array basics
-- Traversal
-- Insertion and deletion
-- Searching
-- Two pointers
-- Sliding window
-- Prefix sums
+## Difficulty Levels
+
+- Easy
+- Medium
+- Hard
+
+## Problem-Solving Approach
+
+For every problem, document:
+1. Problem statement
+2. Approach
+3. Python implementation
+4. Time complexity
+5. Space complexity
